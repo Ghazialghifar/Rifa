@@ -4,10 +4,10 @@ import { createClient } from "@/lib/supabase/server";
 export const demoServices: PublicService[] = [
   {
     id: "00000000-0000-4000-8000-000000000001",
-    name: "Layanan konsultasi (prototype)",
+    name: "Lorem Ipsum Konsultasi",
     slug: "prototype-service",
-    short_description: "Informasi layanan sedang disiapkan dan belum merupakan penawaran final.",
-    full_description: "Halaman ini menunjukkan alur informasi layanan. Bentuk layanan, kecocokan kebutuhan, dan ketentuan operasional akan dikonfirmasi sebelum penjadwalan.",
+    short_description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+    full_description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     format: "Format akan dikonfirmasi",
     duration_minutes: null,
     price_amount: null,

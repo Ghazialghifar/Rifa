@@ -4,9 +4,9 @@ import { getServices } from "@/lib/services";
 import { ServiceList } from "@/components/service-list";
 
 const needs = [
-  ["Ruang untuk bercerita", "Membawa hal yang sedang terasa berat, membingungkan, atau sulit diurai sendiri."],
-  ["Mengenali kebutuhan", "Membicarakan apa yang dibutuhkan saat ini sebelum menentukan bentuk bantuan berikutnya."],
-  ["Menata langkah", "Menyusun langkah awal yang terasa mungkin, dengan ritme yang dapat dibicarakan bersama."],
+  ["Lorem ipsum dolor", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."],
+  ["Lorem ipsum dolor", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."],
+  ["Lorem ipsum dolor", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."],
 ];
 
 const flow = [
@@ -29,7 +29,7 @@ export default async function Home() {
     <section className="hero container">
       <div className="hero-copy">
         <p className="eyebrow">Website pribadi Rifa · Psikolog</p>
-        <h1 className="display">Tempat untuk mulai <em>bercerita,</em> dengan pelan.</h1>
+        <h1 className="display">Lorem ipsum dolor <em>sit amet,</em> consectetur.</h1>
         <p className="hero-intro">{siteConfig.intro}</p>
         <div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Lihat layanan</Link></div>
       </div>
@@ -40,18 +40,18 @@ export default async function Home() {
     </section>
 
     <section id="tentang" className="section scroll-mt-28"><div className="container about-layout">
-      <div><p className="label">Tentang Rifa</p><h2 className="h2">Sebuah perkenalan yang <em>apa adanya.</em></h2></div>
-      <div className="about-copy"><p className="lead">Rifa adalah psikolog. Website pribadi ini dibuat sebagai ruang informasi dan pintu awal untuk mengajukan konsultasi.</p><p>Informasi pendidikan, pengalaman, area kompetensi, nilai profesional, alamat praktik, dan detail kontak belum ditampilkan karena datanya masih perlu dikonfirmasi.</p><div className="inset-note">Halaman ini akan diperbarui bertahap. Informasi yang belum final sengaja tidak diisi dengan perkiraan.</div><Link className="text-link" href="/profil">Baca halaman profil</Link></div>
+      <div><p className="label">Tentang Rifa</p><h2 className="h2">Lorem ipsum <em>dolor sit.</em></h2></div>
+      <div className="about-copy"><p className="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p><div className="inset-note">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div><Link className="text-link" href="/profil">Baca halaman profil</Link></div>
     </div></section>
 
     <section id="proses" className="section process-section scroll-mt-28"><div className="container">
-      <div className="section-heading"><p className="label">Pendekatan & proses</p><h2 className="h2">Dimulai dengan mendengar, lalu memahami kebutuhan.</h2><p>{siteConfig.approach}</p></div>
+      <div className="section-heading"><p className="label">Pendekatan & proses</p><h2 className="h2">Lorem ipsum dolor sit amet consectetur.</h2><p>{siteConfig.approach}</p></div>
       <div className="process-path">{siteConfig.practiceAreas.map((item, i)=><article key={item.id} className="process-item"><span>0{item.id}</span><div><h3>{item.title}</h3><p>{item.description}</p></div>{i < siteConfig.practiceAreas.length-1 && <i aria-hidden="true"/>}</article>)}</div>
     </div></section>
 
     <section id="area" className="section scroll-mt-28"><div className="container needs-layout">
-      <div className="needs-intro"><p className="label">Area kebutuhan</p><h2 className="h2">Anda boleh datang tanpa jawaban yang lengkap.</h2><p>Contoh berikut menggambarkan kebutuhan awal, bukan daftar kompetensi atau klaim layanan klinis Rifa.</p></div>
-      <div className="needs-list">{needs.map(([title, text], i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+      <div className="needs-intro"><p className="label">Area kebutuhan</p><h2 className="h2">Lorem ipsum dolor sit amet.</h2><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p></div>
+      <div className="needs-list">{needs.map(([title, text], i)=><article key={i}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
     </div></section>
 
     <section id="layanan" className="section services-section scroll-mt-28"><div className="container">
@@ -66,7 +66,7 @@ export default async function Home() {
 
     <section id="faq" className="section faq-section scroll-mt-28"><div className="container faq-layout"><div><p className="label">FAQ singkat</p><h2 className="h2">Sebelum Anda mengirim formulir.</h2></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
 
-    <section id="kontak" className="section contact-section scroll-mt-28"><div className="container contact-box"><div><p className="label">Mulai dari sini</p><h2 className="h2">Ceritakan yang terasa mungkin hari ini.</h2></div><div><p>Formulir membantu Rifa memahami kebutuhan awal Anda. Kontak WhatsApp digunakan setelah pengajuan sesuai alur yang tersedia.</p><div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Tinjau layanan</Link></div></div></div></section>
+    <section id="kontak" className="section contact-section scroll-mt-28"><div className="container contact-box"><div><p className="label">Mulai dari sini</p><h2 className="h2">Lorem ipsum dolor sit amet.</h2></div><div><p>Formulir membantu Rifa memahami kebutuhan awal Anda. Kontak WhatsApp digunakan setelah pengajuan sesuai alur yang tersedia.</p><div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Tinjau layanan</Link></div></div></div></section>
 
     <aside className="emergency-note"><div className="container"><strong>Situs ini bukan layanan darurat.</strong><p>Jika keselamatan Anda atau orang lain terancam, hubungi layanan darurat resmi di wilayah Anda.</p><Link href="/darurat">Baca informasi darurat ↗</Link></div></aside>
   </>;
