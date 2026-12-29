@@ -2,10 +2,72 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { getServices } from "@/lib/services";
 import { ServiceList } from "@/components/service-list";
-export default async function Home(){const services=await getServices();return <>
-<section className="container relative min-h-[78vh] border-b border-line py-14 md:py-20"><div className="grid gap-12 lg:grid-cols-[1fr_360px]"><div className="pt-6"><span className="eyebrow">Website pribadi Rifa</span><h1 className="display mt-10">Ruang untuk bercerita, <em className="text-berry">memahami diri,</em> dan melangkah.</h1><p className="my-9 max-w-xl text-base text-ink/70">{siteConfig.intro}</p><div className="flex flex-wrap items-center gap-7"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>→</span></Link><Link className="border-b border-ink text-sm" href="/profil">Mengenal Rifa</Link></div></div><aside className="relative lg:mt-20"><div className="aspect-[3/4] overflow-hidden bg-plum"><div className="h-[68%] bg-[linear-gradient(145deg,#d6ddd5_0%,#d6ddd5_56%,#153d38_56%,#153d38_100%)]"/><div className="p-6 text-paper"><p className="font-serif text-3xl italic">rifa.</p><p className="mt-2 text-xs text-paper/60">Potret profesional akan ditambahkan setelah tersedia.</p></div></div><p className="-mt-4 ml-5 w-[calc(100%-2.5rem)] bg-[#d9795f] px-5 py-4 text-xs leading-relaxed text-ink">Praktik independen · psikolog</p></aside></div></section>
-<section className="section"><div className="container grid gap-10 md:grid-cols-[.42fr_1fr]"><div><p className="label">Sebuah catatan</p><p className="text-sm text-ink/55">Memulai tidak harus berarti sudah memiliki semua jawaban.</p></div><blockquote className="max-w-3xl font-serif text-[clamp(2.2rem,4.4vw,4rem)] leading-[1.06] tracking-[-.035em] text-plum">“{siteConfig.profileQuote}” <span className="text-clay">*</span></blockquote></div></section>
-<section className="soft-section section"><div className="container"><div className="mb-14 grid gap-5 md:grid-cols-2"><p className="label">01 / Cara memulai</p><h2 className="h2">Langkah awal, disusun <em>tanpa tergesa.</em></h2></div><div className="border-t border-line">{siteConfig.practiceAreas.map(a=><article key={a.id} className="grid gap-4 border-b border-line py-8 md:grid-cols-[90px_1fr_1.15fr]"><span className="font-serif text-2xl italic text-clay">0{a.id}</span><h3 className="font-serif text-3xl text-plum">{a.title}</h3><div><p className="text-ink/70">{a.description}</p><p className="mt-4 text-xs uppercase tracking-[.08em] text-moss">{a.points.join(" · ")}</p></div></article>)}</div></div></section>
-<section className="section bg-plum text-paper"><div className="container"><div className="mb-14 grid gap-6 md:grid-cols-[1fr_auto] md:items-end"><div><p className="label !text-[#ef9b80]">02 / Informasi layanan</p><h2 className="h2 max-w-2xl">Sebelum mengirim permintaan.</h2></div><Link href="/layanan" className="border-b border-paper text-sm">Seluruh informasi ↗</Link></div><ServiceList services={services} dark/></div></section>
-<section className="section"><div className="container"><p className="label">03 / Setelah formulir</p><div className="grid border-y border-line md:grid-cols-3">{[["01","Isi formulir","Ceritakan sebatas yang terasa nyaman."],["02","Tinjau informasi","Pastikan informasi yang dikirim sudah tepat."],["03","Koordinasi jadwal","Rincian operasional dikonfirmasi bersama."]].map(([n,t,d],i)=><div className={`py-8 md:px-8 ${i>0?"border-t md:border-l md:border-t-0 border-line":""}`} key={n}><span className="text-xs text-clay">{n}</span><h3 className="mt-10 font-serif text-2xl text-plum">{t}</h3><p className="mt-3 text-sm text-ink/60">{d}</p></div>)}</div></div></section>
-</>}
+
+const needs = [
+  ["Ruang untuk bercerita", "Membawa hal yang sedang terasa berat, membingungkan, atau sulit diurai sendiri."],
+  ["Mengenali kebutuhan", "Membicarakan apa yang dibutuhkan saat ini sebelum menentukan bentuk bantuan berikutnya."],
+  ["Menata langkah", "Menyusun langkah awal yang terasa mungkin, dengan ritme yang dapat dibicarakan bersama."],
+];
+
+const flow = [
+  ["01", "Isi formulir", "Pilih layanan lalu ceritakan kebutuhan dan ketersediaan waktu sebatas yang terasa nyaman."],
+  ["02", "Konfirmasi WhatsApp", "Setelah formulir terkirim, rincian permintaan diteruskan melalui WhatsApp dengan aman."],
+  ["03", "Sepakati jadwal", "Jadwal, format pertemuan, durasi, dan biaya dikonfirmasi sebelum sesi disepakati."],
+  ["04", "Pembayaran manual", "Petunjuk pembayaran diberikan secara manual setelah jadwal dan informasi layanan sudah jelas."],
+];
+
+const faqs = [
+  ["Apakah informasi profesional Rifa sudah lengkap?", "Belum. Rifa adalah psikolog dan situs ini adalah website pribadinya. Data pendidikan, pengalaman, area kompetensi, serta informasi praktik akan ditambahkan setelah dikonfirmasi."],
+  ["Apakah mengisi formulir langsung berarti mendapat jadwal?", "Belum. Formulir adalah permintaan awal. Jadwal, kecocokan layanan, biaya, durasi, dan format perlu dikonfirmasi terlebih dahulu."],
+  ["Apakah saya harus menceritakan semuanya?", "Tidak. Anda dapat memulai dari informasi yang terasa cukup untuk membantu memahami kebutuhan awal."],
+  ["Apakah situs ini dapat digunakan saat darurat?", "Tidak. Situs dan formulir konsultasi tidak dipantau sebagai layanan darurat."],
+];
+
+export default async function Home() {
+  const services = await getServices();
+  return <>
+    <section className="hero container">
+      <div className="hero-copy">
+        <p className="eyebrow">Website pribadi Rifa · Psikolog</p>
+        <h1 className="display">Tempat untuk mulai <em>bercerita,</em> dengan pelan.</h1>
+        <p className="hero-intro">{siteConfig.intro}</p>
+        <div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Lihat layanan</Link></div>
+      </div>
+      <div className="portrait-wrap" aria-label="Placeholder potret Rifa">
+        <div className="portrait-placeholder"><span>R</span><p>Potret Rifa akan ditambahkan setelah tersedia.</p></div>
+        <aside className="portrait-note"><strong>Rifa</strong><span>Psikolog · praktik independen</span></aside>
+      </div>
+    </section>
+
+    <section id="tentang" className="section scroll-mt-28"><div className="container about-layout">
+      <div><p className="label">Tentang Rifa</p><h2 className="h2">Sebuah perkenalan yang <em>apa adanya.</em></h2></div>
+      <div className="about-copy"><p className="lead">Rifa adalah psikolog. Website pribadi ini dibuat sebagai ruang informasi dan pintu awal untuk mengajukan konsultasi.</p><p>Informasi pendidikan, pengalaman, area kompetensi, nilai profesional, alamat praktik, dan detail kontak belum ditampilkan karena datanya masih perlu dikonfirmasi.</p><div className="inset-note">Halaman ini akan diperbarui bertahap. Informasi yang belum final sengaja tidak diisi dengan perkiraan.</div><Link className="text-link" href="/profil">Baca halaman profil</Link></div>
+    </div></section>
+
+    <section id="proses" className="section process-section scroll-mt-28"><div className="container">
+      <div className="section-heading"><p className="label">Pendekatan & proses</p><h2 className="h2">Dimulai dengan mendengar, lalu memahami kebutuhan.</h2><p>{siteConfig.approach}</p></div>
+      <div className="process-path">{siteConfig.practiceAreas.map((item, i)=><article key={item.id} className="process-item"><span>0{item.id}</span><div><h3>{item.title}</h3><p>{item.description}</p></div>{i < siteConfig.practiceAreas.length-1 && <i aria-hidden="true"/>}</article>)}</div>
+    </div></section>
+
+    <section id="area" className="section scroll-mt-28"><div className="container needs-layout">
+      <div className="needs-intro"><p className="label">Area kebutuhan</p><h2 className="h2">Anda boleh datang tanpa jawaban yang lengkap.</h2><p>Contoh berikut menggambarkan kebutuhan awal, bukan daftar kompetensi atau klaim layanan klinis Rifa.</p></div>
+      <div className="needs-list">{needs.map(([title, text], i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
+    </div></section>
+
+    <section id="layanan" className="section services-section scroll-mt-28"><div className="container">
+      <div className="section-heading split"><div><p className="label">Layanan</p><h2 className="h2">Informasi sebelum memilih.</h2></div><p>Daftar diambil dari katalog layanan. Harga, durasi, lokasi, atau format yang belum final akan ditandai untuk dikonfirmasi, bukan diperkirakan.</p></div>
+      <ServiceList services={services}/><Link href="/layanan" className="text-link service-more">Lihat halaman layanan</Link>
+    </div></section>
+
+    <section id="alur" className="section scroll-mt-28"><div className="container flow-layout">
+      <div className="flow-title"><p className="label">Alur konsultasi</p><h2 className="h2">Dari formulir hingga jadwal.</h2><p>Anda tetap memegang kendali sebelum jadwal dan pembayaran disepakati.</p></div>
+      <ol className="flow-list">{flow.map(([n,title,text])=><li key={n}><span>{n}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
+    </div></section>
+
+    <section id="faq" className="section faq-section scroll-mt-28"><div className="container faq-layout"><div><p className="label">FAQ singkat</p><h2 className="h2">Sebelum Anda mengirim formulir.</h2></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+
+    <section id="kontak" className="section contact-section scroll-mt-28"><div className="container contact-box"><div><p className="label">Mulai dari sini</p><h2 className="h2">Ceritakan yang terasa mungkin hari ini.</h2></div><div><p>Formulir membantu Rifa memahami kebutuhan awal Anda. Kontak WhatsApp digunakan setelah pengajuan sesuai alur yang tersedia.</p><div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Tinjau layanan</Link></div></div></div></section>
+
+    <aside className="emergency-note"><div className="container"><strong>Situs ini bukan layanan darurat.</strong><p>Jika keselamatan Anda atau orang lain terancam, hubungi layanan darurat resmi di wilayah Anda.</p><Link href="/darurat">Baca informasi darurat ↗</Link></div></aside>
+  </>;
+}
