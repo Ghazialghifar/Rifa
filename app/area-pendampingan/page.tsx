@@ -1,26 +1,2 @@
 import { siteConfig } from "@/config/site";
-export default function Page() {
-  return (
-    <section className="container py-16 md:py-24">
-      <p className="label">AREA PENDAMPINGAN</p>
-      <h1 className="h1 mb-6 max-w-4xl">Memahami kebutuhan sebelum menentukan langkah.</h1><p className="mb-16 max-w-2xl text-lg text-ink/70">Bagian ini menjelaskan alur pendampingan secara umum. Cakupan profesional akan diperbarui setelah dikonfirmasi.</p>
-      {siteConfig.practiceAreas.map((a) => (
-        <article
-          key={a.id}
-          className="panel mb-5 grid gap-5 p-6 md:grid-cols-[80px_1fr_1.2fr] md:p-8"
-        >
-          <p>0{a.id}</p>
-          <h2 className="h2">{a.title}</h2>
-          <div>
-            <p>{a.description}</p>
-            <ul className="mt-4 list-disc pl-5">
-              {a.points.map((p, i) => (
-                <li key={i}>{p}</li>
-              ))}
-            </ul>
-          </div>
-        </article>
-      ))}
-    </section>
-  );
-}
+export default function Page(){return <section className="container py-16 md:py-24"><div className="grid gap-8 md:grid-cols-[.45fr_1fr]"><p className="label">Proses pendampingan</p><div><h1 className="h1 max-w-4xl">Memahami kebutuhan sebelum <em>menentukan langkah.</em></h1><p className="mt-8 max-w-2xl text-ink/70">Bagian ini menjelaskan alur secara umum. Cakupan profesional akan diperbarui setelah dikonfirmasi.</p></div></div><div className="mt-20 border-t border-line">{siteConfig.practiceAreas.map(a=><article key={a.id} className="grid gap-5 border-b border-line py-9 md:grid-cols-[80px_1fr_1.2fr]"><p className="font-serif text-2xl italic text-clay">0{a.id}</p><h2 className="font-serif text-3xl text-plum">{a.title}</h2><div><p className="text-ink/70">{a.description}</p><ul className="mt-5 space-y-2 text-sm">{a.points.map(p=><li key={p} className="border-l border-clay pl-3">{p}</li>)}</ul></div></article>)}</div></section>}

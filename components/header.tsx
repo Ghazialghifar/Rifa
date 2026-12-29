@@ -1,7 +1,17 @@
 "use client";
 import Link from "next/link";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-import { siteConfig } from "@/config/site";
-const links=[["/profil","Tentang Rifa"],["/area-pendampingan","Proses"],["/layanan","Layanan"]];
-export function Header(){const [open,setOpen]=useState(false);useEffect(()=>{document.body.style.overflow=open?"hidden":"";return()=>{document.body.style.overflow=""}},[open]);return <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/95 backdrop-blur-sm"><div className="container flex min-h-20 items-center justify-between gap-4"><Link href="/" onClick={()=>setOpen(false)} className="flex items-center gap-3"><span className="grid size-10 place-items-center rounded-full bg-plum font-serif text-lg text-white" aria-hidden="true">R</span><span><strong className="block font-serif text-xl leading-none text-plum">{siteConfig.brandName}</strong><small className="text-[10px] uppercase tracking-[.13em] text-ink/55">Psikolog</small></span></Link><button className="grid size-11 place-items-center rounded-lg border border-line md:hidden" aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav aria-label="Utama" className={`${open?"flex":"hidden"} fixed inset-x-0 top-20 min-h-[calc(100dvh-5rem)] flex-col gap-2 bg-paper p-6 md:static md:flex md:min-h-0 md:flex-row md:items-center md:gap-7 md:bg-transparent md:p-0`}>{links.map(([href,label])=><Link className="border-b border-line py-4 text-sm font-semibold transition-colors hover:text-berry md:border-0 md:py-2" key={href} href={href} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="btn btn-primary mt-3 md:mt-0" href="/konsultasi" onClick={()=>setOpen(false)}>Ajukan konsultasi <ArrowRight size={16}/></Link></nav></div></header>}
+const links=[["/profil","Tentang"],["/area-pendampingan","Proses"],["/layanan","Layanan"]];
+export function Header(){
+  const [open,setOpen]=useState(false);
+  useEffect(()=>{const close=()=>setOpen(false); window.addEventListener("resize",close); return()=>window.removeEventListener("resize",close)},[]);
+  return <header className="sticky top-0 z-40 bg-paper/95 backdrop-blur-sm"><div className="container flex min-h-24 items-center justify-between border-b border-line gap-4">
+    <Link href="/" onClick={()=>setOpen(false)} aria-label="Rifa Psikolog, beranda" className="group leading-none"><strong className="block font-serif text-[2rem] font-normal tracking-[-.06em] text-plum">rifa<span className="text-clay">.</span></strong><small className="ml-0.5 text-[9px] uppercase tracking-[.24em] text-ink/60">psikolog</small></Link>
+    <button className="grid size-10 place-items-center md:hidden" aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X size={20}/>:<Menu size={20}/>}</button>
+    <nav aria-label="Utama" className={`${open?"grid":"hidden"} absolute right-4 top-[5.5rem] w-[min(270px,calc(100%-2rem))] border border-line bg-paper p-5 shadow-[0_14px_35px_rgba(20,30,26,.12)] md:static md:flex md:w-auto md:items-center md:gap-8 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
+      {links.map(([href,label])=><Link className="border-b border-line py-3 text-sm hover:italic md:border-0 md:py-2 md:hover:underline" key={href} href={href} onClick={()=>setOpen(false)}>{label}</Link>)}
+      <Link className="mt-2 border-b border-plum py-3 text-sm font-semibold text-plum md:mt-0 md:py-1" href="/konsultasi" onClick={()=>setOpen(false)}>Ajukan konsultasi ↗</Link>
+    </nav>
+  </div></header>;
+}
