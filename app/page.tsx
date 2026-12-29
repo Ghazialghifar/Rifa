@@ -27,13 +27,13 @@ export default async function Home() {
   const services = await getServices();
   return <>
     <section className="hero container">
-      <div className="hero-copy">
+      <div>
         <p className="eyebrow">Website pribadi Rifa · Psikolog</p>
         <h1 className="display">Lorem ipsum dolor <em>sit amet,</em> consectetur.</h1>
         <p className="hero-intro">{siteConfig.intro}</p>
         <div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Lihat layanan</Link></div>
       </div>
-      <div className="portrait-wrap" aria-label="Placeholder potret Rifa">
+      <div className="hero-scene">
         <div className="portrait-placeholder"><span>R</span><p>Potret Rifa akan ditambahkan setelah tersedia.</p></div>
         <aside className="portrait-note"><strong>Rifa</strong><span>Psikolog · praktik independen</span></aside>
       </div>
