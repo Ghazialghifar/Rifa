@@ -18,7 +18,7 @@ export default async function Page({
       <dl className="max-w-2xl border-t border-line">
         {[
           ["Format", s.format],
-          ["Durasi", s.duration_minutes ?? "XXXXX"],
+          ["Durasi", s.duration_minutes ? `${s.duration_minutes} menit` : "Durasi akan dikonfirmasi"],
           ["Harga", money(s.price_amount, s.currency)],
           ["Platform", s.platform],
           ["Lokasi", s.location],

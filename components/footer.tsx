@@ -1,30 +1,3 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-export function Footer() {
-  return (
-    <footer className="border-t border-line py-12">
-      <div className="container grid gap-8 md:grid-cols-2">
-        <div>
-          <p className="label">KONTAK</p>
-          <p>{siteConfig.email}</p>
-          <p>{siteConfig.whatsappNumber}</p>
-        </div>
-        <div>
-          <p className="font-semibold text-danger">
-            Website ini bukan layanan darurat.
-          </p>
-          <p className="mt-2">
-            Jika Anda berada dalam kondisi krisis, kunjungi halaman darurat
-            untuk informasi yang telah diverifikasi.
-          </p>
-          <div className="mt-5 flex flex-wrap gap-4 text-sm underline">
-            <Link href="/darurat">Darurat</Link>
-            <Link href="/privasi">Privasi</Link>
-            <Link href="/syarat-ketentuan">Syarat</Link>
-            <Link href="/kebijakan-pembatalan">Pembatalan</Link>
-          </div>
-        </div>
-      </div>
-    </footer>
-  );
-}
+export function Footer(){return <footer className="mt-12 bg-ink py-14 text-paper"><div className="container grid gap-12 md:grid-cols-[1.1fr_.9fr]"><div><p className="font-serif text-3xl">{siteConfig.brandName}</p><p className="mt-4 max-w-md text-paper/65">Ruang informasi dan pengajuan konsultasi yang sedang disiapkan. Data profesional dan operasional akan diperbarui setelah dikonfirmasi.</p><p className="mt-7 text-sm text-paper/60">{siteConfig.email}</p></div><div><p className="font-semibold text-[#efb0a0]">Website ini bukan layanan darurat.</p><p className="mt-3 text-sm text-paper/65">Jika keselamatan Anda atau orang lain terancam, hubungi layanan darurat resmi di wilayah Anda.</p><nav aria-label="Tautan informasi" className="mt-7 flex flex-wrap gap-x-5 gap-y-3 text-sm underline"><Link href="/darurat">Informasi darurat</Link><Link href="/privasi">Privasi</Link><Link href="/syarat-ketentuan">Syarat</Link><Link href="/kebijakan-pembatalan">Pembatalan</Link></nav></div></div><div className="container mt-12 border-t border-paper/15 pt-6 text-xs text-paper/45">Prototype website · Informasi belum final</div></footer>}

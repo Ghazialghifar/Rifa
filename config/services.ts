@@ -22,4 +22,4 @@ export const serviceLabels = {
   price: "Harga",
 } as const;
 
-export const serviceFallback = "XXXXX";
+export const serviceFallback = "Informasi akan dikonfirmasi";

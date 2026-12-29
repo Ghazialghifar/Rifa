@@ -4,18 +4,18 @@ import { createClient } from "@/lib/supabase/server";
 export const demoServices: PublicService[] = [
   {
     id: "00000000-0000-4000-8000-000000000001",
-    name: "XXXXX",
+    name: "Layanan konsultasi (prototype)",
     slug: "prototype-service",
-    short_description: "XXXXX",
-    full_description: "XXXXX",
-    format: "XXXXX",
+    short_description: "Informasi layanan sedang disiapkan dan belum merupakan penawaran final.",
+    full_description: "Halaman ini menunjukkan alur informasi layanan. Bentuk layanan, kecocokan kebutuhan, dan ketentuan operasional akan dikonfirmasi sebelum penjadwalan.",
+    format: "Format akan dikonfirmasi",
     duration_minutes: null,
     price_amount: null,
     currency: null,
-    price_unit: "XXXXX",
-    platform: "XXXXX",
-    location: "XXXXX",
-    notes: "XXXXX",
+    price_unit: "ketentuan menyusul",
+    platform: "Platform akan dikonfirmasi",
+    location: "Lokasi akan dikonfirmasi",
+    notes: "Informasi belum final.",
   },
 ];
 

@@ -68,7 +68,7 @@ export function ConsultationConfirmation({
           Buka WhatsApp →
         </a>
       ) : (
-        <p>Nomor WhatsApp masih XXXXX.</p>
+        <p>Nomor WhatsApp belum dikonfigurasi. Simpan nomor pendaftaran Anda untuk tindak lanjut.</p>
       )}
       <p className="mt-8">
         Jadwal dan pembayaran akan disepakati secara manual.

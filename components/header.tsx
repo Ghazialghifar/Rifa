@@ -1,42 +1,7 @@
 "use client";
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
-import { useState } from "react";
+import { Menu, X, ArrowRight } from "lucide-react";
+import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
-const links = [
-  ["/profil", "Profil"],
-  ["/area-pendampingan", "Area"],
-  ["/layanan", "Layanan"],
-];
-export function Header() {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="border-b border-line">
-      <div className="container flex min-h-20 items-center justify-between">
-        <Link href="/" className="font-serif text-xl">
-          {siteConfig.brandName}
-        </Link>
-        <button
-          className="md:hidden"
-          aria-label="Buka menu"
-          onClick={() => setOpen(!open)}
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-        <nav
-          aria-label="Utama"
-          className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-20 z-20 flex-col gap-5 border-b border-line bg-paper p-6 md:static md:flex md:flex-row md:items-center md:border-0 md:p-0`}
-        >
-          {links.map(([href, label]) => (
-            <Link key={href} href={href} onClick={() => setOpen(false)}>
-              {label}
-            </Link>
-          ))}
-          <Link className="bg-moss px-4 py-3 text-white" href="/konsultasi">
-            Konsultasi →
-          </Link>
-        </nav>
-      </div>
-    </header>
-  );
-}
+const links=[["/profil","Profil"],["/area-pendampingan","Pendampingan"],["/layanan","Layanan"]];
+export function Header(){const [open,setOpen]=useState(false);useEffect(()=>{document.body.style.overflow=open?"hidden":"";return()=>{document.body.style.overflow=""}},[open]);return <header className="sticky top-0 z-40 border-b border-line/80 bg-paper/95 backdrop-blur-sm"><div className="container flex min-h-20 items-center justify-between gap-4"><Link href="/" onClick={()=>setOpen(false)} className="font-serif text-xl font-semibold">{siteConfig.brandName}</Link><button className="grid size-11 place-items-center rounded-full border border-line md:hidden" aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X/>:<Menu/>}</button><nav aria-label="Utama" className={`${open?"flex":"hidden"} fixed inset-x-0 top-20 min-h-[calc(100dvh-5rem)] flex-col gap-2 bg-paper p-6 md:static md:flex md:min-h-0 md:flex-row md:items-center md:gap-7 md:bg-transparent md:p-0`}>{links.map(([href,label])=><Link className="border-b border-line py-4 transition-colors hover:text-clay md:border-0 md:py-2" key={href} href={href} onClick={()=>setOpen(false)}>{label}</Link>)}<Link className="btn btn-primary mt-3 gap-2 md:mt-0" href="/konsultasi" onClick={()=>setOpen(false)}>Mulai konsultasi <ArrowRight size={16}/></Link></nav></div></header>}

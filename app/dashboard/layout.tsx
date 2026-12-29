@@ -10,7 +10,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <div className="container grid min-h-[70vh] gap-10 py-10 md:grid-cols-[220px_1fr]">
       <aside>
-        <p className="label">DASHBOARD / XXXXX</p>
+        <p className="label">DASHBOARD / AREA STAF</p>
         <nav className="grid gap-1">
           {links.map(([href, label]) => (
             <Link className="border-b border-line py-3" href={href} key={href}>

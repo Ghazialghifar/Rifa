@@ -75,13 +75,13 @@ export async function POST(request: NextRequest) {
   const result = data as SubmissionResult;
   const price =
     result.price_amount === null
-      ? "XXXXX"
+      ? "Tarif akan dikonfirmasi"
       : `${result.price_amount} ${result.currency ?? ""}`.trim();
   const message = [
     `Halo, saya ${input.fullName}.`,
     `Nomor pendaftaran: ${result.registration_number}.`,
     `Layanan: ${result.service_name}.`,
-    `Harga: ${price} / ${result.price_unit ?? "XXXXX"}.`,
+    `Harga: ${price} / ${result.price_unit ?? "Tarif akan dikonfirmasi"}.`,
     `Preferensi waktu: ${input.generalAvailability}.`,
     input.inPersonArea ? `Area: ${input.inPersonArea}.` : "",
   ]

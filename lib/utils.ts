@@ -4,7 +4,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 export function money(value: number | null, currency: string | null = "IDR") {
-  if (value === null) return "XXXXX";
+  if (value === null) return "Tarif akan dikonfirmasi";
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: currency || "IDR",
