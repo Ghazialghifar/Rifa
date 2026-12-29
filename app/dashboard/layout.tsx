@@ -8,8 +8,8 @@ const links = [
 ];
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="container grid min-h-[70vh] gap-10 py-10 md:grid-cols-[220px_1fr]">
-      <aside>
+    <div className="container grid min-h-[70vh] gap-8 py-10 md:grid-cols-[220px_1fr]">
+      <aside className="panel h-fit p-5">
         <p className="label">DASHBOARD / AREA STAF</p>
         <nav className="grid gap-1">
           {links.map(([href, label]) => (
@@ -19,7 +19,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
       </aside>
-      <div>{children}</div>
+      <main className="min-w-0 rounded-[18px] border border-line bg-white/50 p-5 sm:p-8">{children}</main>
     </div>
   );
 }

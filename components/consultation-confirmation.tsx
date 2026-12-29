@@ -61,7 +61,7 @@ export function ConsultationConfirmation({
       </p>
       {confirmation.whatsappUrl?.startsWith("https://wa.me/") ? (
         <a
-          className="inline-block bg-moss px-5 py-3 text-white"
+          className="btn btn-primary"
           href={confirmation.whatsappUrl}
           rel="noreferrer"
         >

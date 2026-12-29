@@ -31,7 +31,7 @@ export default async function Page({
         ))}
       </dl>
       <Link
-        className="mt-10 inline-block bg-moss px-5 py-3 text-white"
+        className="btn btn-primary mt-10"
         href={`/konsultasi?service=${s.slug}`}
       >
         Pilih layanan →

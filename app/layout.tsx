@@ -4,8 +4,8 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "sonner";
 export const metadata: Metadata = {
-  title: "Ruang Bertumbuh | Konsultasi Psikologi",
-  description: "Prototype ruang informasi dan pengajuan konsultasi psikologi.",
+  title: "Psikolog Rifa | Informasi & Permintaan Konsultasi",
+  description: "Situs pribadi Psikolog Rifa untuk informasi dan pengajuan konsultasi.",
 };
 export default function RootLayout({
   children,

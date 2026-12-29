@@ -14,7 +14,7 @@ export default async function Page() {
     <>
       <p className="label">PERMINTAAN</p>
       <h1 className="h1 mb-8">Daftar administrasi</h1>
-      <div className="overflow-x-auto bg-white">
+      <div className="overflow-x-auto rounded-[14px] border border-line bg-white">
         <table className="w-full text-left">
           <thead>
             <tr>

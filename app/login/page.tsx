@@ -23,8 +23,8 @@ export default function Page() {
   }
   return (
     <section className="container py-20">
-      <form action={login} className="mx-auto grid max-w-md gap-6 bg-white p-8">
-        <h1 className="h1">Login staf</h1>
+      <form action={login} className="panel mx-auto grid max-w-md gap-6 p-7 sm:p-10">
+        <div><p className="label">Area privat</p><h1 className="h1">Login staf</h1><p className="mt-4 text-sm text-ink/60">Masuk untuk mengelola permintaan dan informasi operasional.</p></div>
         <label className="field">
           Email
           <input name="email" type="email" required />

@@ -1,44 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
-export default function Page() {
-  return (
-    <section className="container py-16 md:py-24">
-      <p className="label">PROFIL</p>
-      <div className="grid gap-12 md:grid-cols-2">
-        <Image
-          src={siteConfig.photoUrl}
-          alt="Placeholder foto profil"
-          width={640}
-          height={800}
-          className="rounded-[26px]"
-        />
-        <div>
-          <h1 className="h1">{siteConfig.psychologistName}</h1>
-          <p>{siteConfig.psychologistTitle}</p>
-          <blockquote className="my-10 border-l-2 border-clay pl-6 font-serif text-3xl">“{siteConfig.profileQuote}”</blockquote>
-          <p>{siteConfig.intro}</p>
-          <Link
-            href="/konsultasi"
-            className="mt-8 inline-block bg-moss px-5 py-3 text-white"
-          >
-            Mulai konsultasi →
-          </Link>
-        </div>
-      </div>
-      {[
-        "Pendidikan",
-        "Pengalaman",
-        "Nilai profesional",
-        "Pendekatan",
-        "Area kompetensi",
-        "Kerahasiaan",
-      ].map((x) => (
-        <div className="grid border-t border-line py-7 md:grid-cols-3" key={x}>
-          <h2>{x}</h2>
-          <p className="md:col-span-2 text-ink/70">Informasi ini akan diperbarui setelah data profesional dikonfirmasi.</p>
-        </div>
-      ))}
-    </section>
-  );
-}
+export default function Page() { return <>
+<section className="container grid gap-12 py-16 md:grid-cols-[.8fr_1.2fr] md:py-24"><div className="relative min-h-[420px] overflow-hidden rounded-[20px] bg-plum p-8 text-paper"><div className="monogram size-20 rounded-full text-4xl">R</div><div className="absolute inset-x-8 bottom-8"><p className="text-xs uppercase tracking-[.16em] text-rose">Praktik pribadi psikolog</p><p className="mt-3 font-serif text-5xl">Rifa</p><p className="mt-3 text-sm text-paper/60">Foto profil akan ditambahkan setelah tersedia.</p></div></div><div className="self-center"><p className="label">Tentang Rifa</p><h1 className="h1">Rifa, psikolog.</h1><blockquote className="my-9 border-l border-rose pl-6 font-serif text-2xl leading-snug text-plum sm:text-3xl">“{siteConfig.profileQuote}”</blockquote><p className="max-w-xl text-ink/70">{siteConfig.intro}</p><Link href="/konsultasi" className="btn btn-primary mt-8">Ajukan konsultasi <ArrowRight size={17}/></Link></div></section>
+<section className="soft-section section"><div className="container"><div className="mb-10 max-w-2xl"><p className="label">Informasi profil</p><h2 className="h2">Terang tentang apa yang sudah dan belum tersedia.</h2></div><div className="border-t border-line">{["Pendidikan","Pengalaman","Nilai profesional","Pendekatan","Area kompetensi","Kerahasiaan"].map((x,i)=><div className="grid gap-2 border-b border-line py-7 md:grid-cols-[70px_1fr_2fr]" key={x}><span className="font-serif text-rose">0{i+1}</span><h3 className="font-semibold text-plum">{x}</h3><p className="text-ink/60">Informasi ini akan diperbarui setelah data profesional dikonfirmasi.</p></div>)}</div></div></section></>; }

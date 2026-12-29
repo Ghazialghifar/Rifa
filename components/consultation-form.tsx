@@ -89,14 +89,14 @@ export function ConsultationForm({ services }: { services: PublicService[] }) {
   return (
     <form
       onSubmit={form.handleSubmit(submit)}
-      className="mx-auto max-w-3xl"
+      className="panel mx-auto max-w-3xl p-5 sm:p-8 md:p-10"
       noValidate
     >
       <div className="mb-10">
         <p className="label">TAHAP {step + 1} DARI 5</p>
-        <div className="h-1 bg-line">
+        <div className="h-1 overflow-hidden rounded-full bg-line">
           <div
-            className="h-full bg-moss"
+            className="h-full bg-berry"
             style={{ width: `${(step + 1) * 20}%` }}
           />
         </div>

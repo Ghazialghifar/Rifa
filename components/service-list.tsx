@@ -1,29 +1,6 @@
 import Link from "next/link";
 import type { PublicService } from "@/config/services";
 import { money } from "@/lib/utils";
-export function ServiceList({ services }: { services: PublicService[] }) {
-  return (
-    <div className="grid gap-4 md:grid-cols-2">
-      {services.map((s) => (
-        <article
-          key={s.id}
-          className="panel flex min-w-0 flex-col gap-4 p-6 transition-transform hover:-translate-y-1 md:p-8"
-        >
-          <div>
-            <h3 className="font-serif text-2xl">{s.name}</h3>
-            <p>{s.short_description}</p>
-          </div>
-          <p>
-            {s.format} · {s.duration_minutes ? `${s.duration_minutes} menit` : "Durasi akan dikonfirmasi"}
-          </p>
-          <p>
-            {money(s.price_amount, s.currency)} / {s.price_unit}
-          </p>
-          <Link className="mt-auto font-semibold underline" href={`/layanan/${s.slug}`}>
-            Lihat →
-          </Link>
-        </article>
-      ))}
-    </div>
-  );
+export function ServiceList({ services, dark = false }: { services: PublicService[]; dark?: boolean }) {
+  return <div className="grid gap-5 md:grid-cols-2">{services.map((s) => <article key={s.id} className={`flex min-w-0 flex-col gap-5 rounded-[16px] border p-7 transition-transform hover:-translate-y-1 md:p-8 ${dark ? "border-paper/15 bg-paper/[.06]" : "panel"}`}><div><p className={`mb-3 text-xs font-bold uppercase tracking-[.14em] ${dark?"text-rose":"text-berry"}`}>Informasi layanan</p><h3 className="font-serif text-3xl">{s.name}</h3><p className={`mt-3 ${dark?"text-paper/65":"text-ink/65"}`}>{s.short_description}</p></div><div className={`border-t pt-4 text-sm ${dark?"border-paper/15 text-paper/70":"border-line text-ink/65"}`}><p>{s.format} · {s.duration_minutes ? `${s.duration_minutes} menit` : "Durasi akan dikonfirmasi"}</p><p className="mt-1">{money(s.price_amount, s.currency)} / {s.price_unit}</p></div><Link className={`mt-auto inline-flex items-center font-semibold underline ${dark?"text-paper":"text-berry"}`} href={`/layanan/${s.slug}`}>Lihat rincian →</Link></article>)}</div>;
 }
