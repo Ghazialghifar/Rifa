@@ -69,7 +69,7 @@ export default async function Home() {
       <ol className="flow-list">{flow.map(([n,title,text])=><li key={n}><span>{n}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol>
     </div></section>
 
-    <section id="faq" className="section faq-section scroll-mt-28"><div className="container faq-layout"><div><p className="label">FAQ singkat</p><h2 className="h2">Sebelum Anda mengirim formulir.</h2></div><div>{faqs.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
+    <section id="faq" className="section faq-section scroll-mt-28"><div className="container faq-layout"><div><p className="label">FAQ singkat</p><h2 className="h2">Sebelum Anda mengirim formulir.</h2></div><div>{faqs.map(([q,a], index)=><details key={`faq-${index}`}><summary>{q}</summary><p>{a}</p></details>)}</div></div></section>
 
     <section id="kontak" className="section contact-section scroll-mt-28"><div className="container contact-box"><div><p className="label">Mulai dari sini</p><h2 className="h2">Lorem ipsum dolor sit amet.</h2></div><div><p>Formulir membantu Rifa memahami kebutuhan awal Anda. Kontak WhatsApp digunakan setelah pengajuan sesuai alur yang tersedia.</p><div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Tinjau layanan</Link></div></div></div></section>
 
