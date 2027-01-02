@@ -1,17 +1,65 @@
 "use client";
+
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
-const links=[["/#tentang","Tentang"],["/#proses","Proses"],["/#layanan","Layanan"],["/#faq","FAQ"]];
-export function Header(){
-  const [open,setOpen]=useState(false);
-  useEffect(()=>{const close=()=>setOpen(false);window.addEventListener("resize",close);return()=>window.removeEventListener("resize",close)},[]);
-  return <header className="sticky top-0 z-40 pt-3 pointer-events-none"><div className="container relative flex min-h-18 items-center justify-between gap-4 rounded-3xl bg-white/95 px-5 shadow-[0_8px_28px_rgba(46,48,112,.1)] backdrop-blur-sm pointer-events-auto md:w-[min(1060px,calc(100%-80px))]">
-    <Link href="/" onClick={()=>setOpen(false)} aria-label="Rifa Psikolog, beranda" className="group leading-none"><strong className="block font-serif text-[2rem] font-normal tracking-[-.06em] text-plum">rifa<span className="text-clay">.</span></strong><small className="ml-0.5 text-[8px] uppercase tracking-[.22em] text-ink/60">psikolog</small></Link>
-    <button className="grid size-10 place-items-center md:hidden" aria-label={open?"Tutup menu":"Buka menu"} aria-expanded={open} onClick={()=>setOpen(!open)}>{open?<X size={19}/>:<Menu size={19}/>}</button>
-    <nav aria-label="Utama" className={`${open?"grid":"hidden"} absolute right-0 top-[4.6rem] w-[min(260px,calc(100vw-2rem))] rounded-3xl border border-line bg-white p-4 shadow-[0_12px_30px_rgba(46,48,112,.14)] md:static md:flex md:w-auto md:items-center md:gap-7 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
-      {links.map(([href,label])=><Link className="border-b border-line py-2.5 text-[13px] md:border-0 md:py-2 md:hover:underline" key={href} href={href} onClick={()=>setOpen(false)}>{label}</Link>)}
-      <Link className="mt-2 bg-plum px-4 py-2.5 text-[12px] font-semibold text-white rounded-xl md:mt-0" href="/konsultasi" onClick={()=>setOpen(false)}>Ajukan konsultasi ↗</Link>
-    </nav>
-  </div></header>;
+
+const links = [
+  ["/#tentang", "Tentang", "tentang"],
+  ["/#proses", "Proses", "proses"],
+  ["/#layanan", "Layanan", "layanan"],
+  ["/#faq", "FAQ", "faq"],
+] as const;
+
+export function Header() {
+  const [open, setOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("");
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    const close = () => setOpen(false);
+    const updateProgress = () => {
+      const available = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(available > 0 ? Math.min(100, (window.scrollY / available) * 100) : 0);
+    };
+    window.addEventListener("resize", close);
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+
+    const sections = links
+      .map(([, , id]) => document.getElementById(id))
+      .filter((section): section is HTMLElement => Boolean(section));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+        if (visible) setActiveSection(visible.target.id);
+      },
+      { rootMargin: "-28% 0px -58%", threshold: [0, 0.15, 0.4] },
+    );
+    sections.forEach((section) => observer.observe(section));
+
+    return () => {
+      window.removeEventListener("resize", close);
+      window.removeEventListener("scroll", updateProgress);
+      observer.disconnect();
+    };
+  }, []);
+
+  return (
+    <header className="site-header">
+      <div className="tide-progress" aria-hidden="true"><span style={{ width: `${progress}%` }} /></div>
+      <div className="container header-shell">
+        <Link href="/" onClick={() => setOpen(false)} aria-label="Rifa Psikolog, beranda" className="brand-mark">
+          <strong>rifa<span>.</span></strong><small>psikolog</small>
+        </Link>
+        <button className="menu-toggle" aria-label={open ? "Tutup menu" : "Buka menu"} aria-expanded={open} aria-controls="primary-navigation" onClick={() => setOpen(!open)}>{open ? <X size={19} /> : <Menu size={19} />}</button>
+        <nav id="primary-navigation" aria-label="Utama" className={`primary-nav ${open ? "is-open" : ""}`}>
+          {links.map(([href, label, id]) => <Link className="nav-link" aria-current={activeSection === id ? "location" : undefined} key={href} href={href} onClick={() => setOpen(false)}>{label}</Link>)}
+          <Link className="header-cta" href="/konsultasi" onClick={() => setOpen(false)}>Ajukan konsultasi <span aria-hidden="true">↗</span></Link>
+        </nav>
+      </div>
+    </header>
+  );
 }

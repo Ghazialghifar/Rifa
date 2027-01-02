@@ -2,6 +2,7 @@ import Link from "next/link";
 import { siteConfig } from "@/config/site";
 import { getServices } from "@/lib/services";
 import { ServiceList } from "@/components/service-list";
+import { TideNote } from "@/components/tide-note";
 
 const needs = [
   ["Lorem ipsum dolor", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua."],
@@ -33,8 +34,10 @@ export default async function Home() {
         <p className="hero-intro">{siteConfig.intro}</p>
         <div className="actions"><Link className="btn btn-primary" href="/konsultasi">Ajukan konsultasi <span>↗</span></Link><Link className="text-link" href="#layanan">Lihat layanan</Link></div>
       </div>
-      <div className="hero-scene">
+      <div className="hero-scene" aria-label="Ilustrasi abstrak garis pantai">
+        <div className="coast-sun" aria-hidden="true" />
         <div className="portrait-placeholder"><span>R</span><p>Potret Rifa akan ditambahkan setelah tersedia.</p></div>
+        <div className="tide-lines" aria-hidden="true"><i/><i/><i/></div>
         <aside className="portrait-note"><strong>Rifa</strong><span>Psikolog · praktik independen</span></aside>
       </div>
     </section>
@@ -43,6 +46,8 @@ export default async function Home() {
       <div><p className="label">Tentang Rifa</p><h2 className="h2">Lorem ipsum <em>dolor sit.</em></h2></div>
       <div className="about-copy"><p className="lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p><p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam.</p><div className="inset-note">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</div><Link className="text-link" href="/profil">Baca halaman profil</Link></div>
     </div></section>
+
+    <div className="container"><TideNote /></div>
 
     <section id="proses" className="section process-section scroll-mt-28"><div className="container">
       <div className="section-heading"><p className="label">Pendekatan & proses</p><h2 className="h2">Lorem ipsum dolor sit amet consectetur.</h2><p>{siteConfig.approach}</p></div>
