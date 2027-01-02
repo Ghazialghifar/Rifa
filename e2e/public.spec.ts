@@ -17,6 +17,12 @@ test("home page exposes the complete anchored journey", async ({ page }) => {
   await expect(page.getByRole("link", { name: "Tentang" }).first()).toHaveAttribute("href", "/#tentang");
   await expect(page.getByText("Pembayaran manual", { exact: true })).toBeVisible();
   await expect(page.getByText("Situs ini bukan layanan darurat.", { exact: true }).first()).toBeVisible();
+  await expect(page.locator(".tide-progress")).toBeVisible();
+  const tideToggle = page.getByRole("button", { name: "Buka catatan" });
+  await expect(tideToggle).toHaveAttribute("aria-expanded", "false");
+  await tideToggle.click();
+  await expect(tideToggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.getByText("Perhatikan satu hal di sekitar Anda yang terasa stabil dan nyata saat ini.")).toBeVisible();
 });
 
 test("home page remains usable at 320px", async ({ page }) => {
